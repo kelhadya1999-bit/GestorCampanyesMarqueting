@@ -1,8 +1,10 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using GestorCampanyesMarqueting.Data;
+using GestorCampanyesMarqueting.Exceptions;
+using GestorCampanyesMarqueting.Repositoris;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,14 @@ builder.Services.AddSingleton(connexio);
 
 builder.Services.AddDbContext<CampanyesDbContext>(opcions =>
     opcions.UseSqlite(cadenaConnexio));
+// Afegim el repositori de campanyes
+builder.Services.AddScoped<ICampanyaRepository, CampanyaRepository>();
+// Afegim el gestor d'excepcions global
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GestorExcepcionsGlobal>();
+
+//builder.Services.AddSingleton(TimeProvider.System);
+//builder.Services.AddScoped<ICampanyaService, CampanyaService>();
 
 var app = builder.Build();
 
@@ -36,6 +46,11 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Mi API v1");
+    });
 }
 
 app.UseHttpsRedirection();
