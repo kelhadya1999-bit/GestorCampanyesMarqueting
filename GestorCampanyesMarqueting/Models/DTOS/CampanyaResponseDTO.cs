@@ -9,5 +9,21 @@
         public DateTime DataInici { get; set; }
         public DateTime DataFi { get; set; }
         public EstatCampanya Estat { get; set; }
+
+        //Mapper from CampanyaResponseDTO to Campanya
+        public static CampanyaResponseDTO ConvertirAcampanyaResponseDTO(Campanya campanya)
+        {
+            return new CampanyaResponseDTO
+            {
+                Id = campanya.Id,
+                Nom = campanya.Nom,
+                PressupostTotal = campanya.PressupostTotal,
+                PressupostConsumit = campanya.PressupostConsumit,
+                DataInici = campanya.DataInici,
+                DataFi = campanya.DataFi,
+                Estat = campanya.Estat
+            };
+        }
+
     }
 }
