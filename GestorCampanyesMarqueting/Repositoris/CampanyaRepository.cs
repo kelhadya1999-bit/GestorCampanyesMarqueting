@@ -4,7 +4,7 @@ using GestorCampanyesMarqueting.Models.DTOS;
 using Microsoft.EntityFrameworkCore;
 
 
-namespace GestorCampanyesMarqueting.Repositoris.cs
+namespace GestorCampanyesMarqueting.Repositoris
 {
     public class CampanyaRepository : ICampanyaRepository
 
@@ -37,10 +37,14 @@ namespace GestorCampanyesMarqueting.Repositoris.cs
             await _dbContext.SaveChangesAsync();
 
             return CampanyaResponseDTO.ConvertirAcampanyaResponseDTO(campanya);
-
-
+        }
+        //Obtenir una campanya per Id
+        public async Task<CampanyaResponseDTO?> GetCampanyaByIdAsync(Guid id)
+        {
+            var campanya = await _dbContext.Campanyes.FindAsync(id);
+            return campanya is null ? null : CampanyaResponseDTO.ConvertirAcampanyaResponseDTO(campanya);
         }
 
-        
+
     }
 }

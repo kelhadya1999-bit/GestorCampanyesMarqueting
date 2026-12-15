@@ -1,7 +1,7 @@
 ﻿
 using GestorCampanyesMarqueting.Models.DTOS;
 
-namespace GestorCampanyesMarqueting.Repositoris.cs
+namespace GestorCampanyesMarqueting.Repositoris
 {
     public interface ICampanyaRepository
     {
@@ -10,5 +10,8 @@ namespace GestorCampanyesMarqueting.Repositoris.cs
 
         //Afegir una nova campanya
         Task<CampanyaResponseDTO> AddAsync(CampanyaRequestDto campanyaRequestDto);
+
+        //Obtenir una campanya per Id
+        Task<CampanyaResponseDTO?> GetCampanyaByIdAsync(Guid id);
     }
 }

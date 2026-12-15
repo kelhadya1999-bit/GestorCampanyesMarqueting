@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using GestorCampanyesMarqueting.Data;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using GestorCampanyesMarqueting.Repositoris;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,8 @@ builder.Services.AddSingleton(connexio);
 
 builder.Services.AddDbContext<CampanyesDbContext>(opcions =>
     opcions.UseSqlite(cadenaConnexio));
+// Afegim el repositori de campanyes
+builder.Services.AddScoped<ICampanyaRepository, CampanyaRepository>();
 
 var app = builder.Build();
 
@@ -36,6 +39,11 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Mi API v1");
+    });
 }
 
 app.UseHttpsRedirection();
