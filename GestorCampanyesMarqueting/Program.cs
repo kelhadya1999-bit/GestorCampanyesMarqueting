@@ -1,6 +1,7 @@
 using GestorCampanyesMarqueting.Data;
 using GestorCampanyesMarqueting.Exceptions;
 using GestorCampanyesMarqueting.Repositoris;
+using GestorCampanyesMarqueting.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
@@ -13,7 +14,12 @@ builder.Services.AddControllers().AddJsonOptions(opcions =>
     opcions.JsonSerializerOptions.Converters.Add(
         new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseUpper)));
 
+builder.Services.ConfigureHttpJsonOptions(opcions =>
+    opcions.SerializerOptions.Converters.Add(
+        new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseUpper)));
+
 builder.Services.AddOpenApi();
+
 
 // Base de dades SQLite en memòria
 const string cadenaConnexio = "Data Source=campanyes;Mode=Memory;Cache=Shared";
@@ -31,10 +37,12 @@ builder.Services.AddScoped<ICampanyaRepository, CampanyaRepository>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GestorExcepcionsGlobal>();
 
-//builder.Services.AddSingleton(TimeProvider.System);
-//builder.Services.AddScoped<ICampanyaService, CampanyaService>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<ICampanyaService, CampanyaService>();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Crea les taules en arrencar
 using (var scope = app.Services.CreateScope())

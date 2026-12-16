@@ -1,9 +1,9 @@
 ﻿using GestorCampanyesMarqueting.Models;
 using GestorCampanyesMarqueting.Models.DTOS;
 using GestorCampanyesMarqueting.Repositoris;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using GestorCampanyesMarqueting.Models;
+using GestorCampanyesMarqueting.Services;
 
 namespace GestorCampanyesMarqueting.Controllers
 {
@@ -12,10 +12,12 @@ namespace GestorCampanyesMarqueting.Controllers
     public class CampanyaController : ControllerBase
     {
         private readonly ICampanyaRepository _campanyaRepository;
+        private readonly ICampanyaService _campanyaService;
 
-        public CampanyaController(ICampanyaRepository campanyaRepository)
+        public CampanyaController(ICampanyaRepository campanyaRepository, ICampanyaService campanyaService)
         {
             _campanyaRepository = campanyaRepository;
+            _campanyaService = campanyaService;
         }
 
         
@@ -46,12 +48,20 @@ namespace GestorCampanyesMarqueting.Controllers
             return CreatedAtAction(nameof(ObtenirCampanyaPerId), new { id = campanya.Id }, campanya);
         }
 
-        //
+        
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<CampanyaResponseDTO>> ObtenirCampanyaPerId(Guid id)
         {
             var campanya = await _campanyaRepository.GetCampanyaByIdAsync(id);
             return campanya is null ? NotFound() : campanya;
+        }
+
+        // PATCH: campaigns/{id}/status
+        [HttpPatch("{id:guid}/status")]
+        public async Task<ActionResult<CampanyaResponseDTO>> CanviarEstatAsync(Guid id, CanviEstatRequestDto dto)
+        {
+            var campanya = await _campanyaService.CanviarEstatAsync(id, dto.Estat);
+            return Ok(campanya);
         }
     }
 }

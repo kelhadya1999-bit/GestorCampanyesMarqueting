@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using static GestorCampanyesMarqueting.Exceptions.GestorCampanyesMarqueting;
 namespace GestorCampanyesMarqueting.Exceptions
 {
-    public class GestorExcepcionsGlobal: IExceptionHandler
+    public class GestorExcepcionsGlobal : IExceptionHandler
     {
         private readonly IProblemDetailsService _problemDetailsService;
 
@@ -38,4 +38,5 @@ namespace GestorCampanyesMarqueting.Exceptions
                 }
             });
         }
+    }
 }
