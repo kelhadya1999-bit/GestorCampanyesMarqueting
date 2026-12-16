@@ -3,10 +3,11 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CampanyaService } from '../../services/campanya.service';
 import { Campanya, EstatCampanya } from '../../models/campanya.model';
+import { CrearCampanya } from '../crear-campanya/crear-campanya';
 
 @Component({
   selector: 'app-llista-campanyes',
-  imports: [DatePipe, DecimalPipe],
+  imports: [DatePipe, DecimalPipe, CrearCampanya],
   templateUrl: './llista-campanyes.html',
   styleUrl: './llista-campanyes.css'
 })
