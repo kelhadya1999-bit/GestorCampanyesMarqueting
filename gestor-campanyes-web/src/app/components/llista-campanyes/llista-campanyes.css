@@ -41,3 +41,18 @@ th, td {
 .finalitzada {
   background: #f8d7da;
 }
+
+.accions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+}
+
+  .accions input {
+    width: 6rem;
+  }
+
+button {
+  cursor: pointer;
+  padding: .25rem .6rem;
+}

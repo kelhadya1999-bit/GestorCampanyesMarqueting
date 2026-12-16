@@ -48,4 +48,33 @@ export class LlistaCampanyes {
       }
     });
   }
+
+  // Activar o pausar (PATCH /status)
+  protected canviarEstat(campanya: Campanya, estat: 'ACTIVA' | 'PAUSADA'): void {
+    this.missatgeError.set(null);
+
+    this.campanyaService.canviarEstat(campanya.id, estat).subscribe({
+      next: () => this.carregar(),
+      error: (err: HttpErrorResponse) => this.mostrarError(err)
+    });
+  }
+
+  // Consumir pressupost (POST /consume)
+  protected consumir(campanya: Campanya, valor: string): void {
+    this.missatgeError.set(null);
+
+    this.campanyaService.consumir(campanya.id, Number(valor)).subscribe({
+      next: () => this.carregar(),
+      error: (err: HttpErrorResponse) => this.mostrarError(err)
+    });
+  }
+
+  // Mostra el missatge que envia l'API (ProblemDetails)
+  private mostrarError(err: HttpErrorResponse): void {
+    if (err.status === 0) {
+      this.missatgeError.set("No s'ha pogut connectar amb l'API.");
+      return;
+    }
+    this.missatgeError.set(err.error?.detail ?? err.error?.title ?? 'Error inesperat.');
+  }
 }

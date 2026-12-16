@@ -25,6 +25,7 @@
       <th>Inici</th>
       <th>Fi</th>
       <th>Estat</th>
+      <th>Accions</th>
     </tr>
   </thead>
   <tbody>
@@ -35,6 +36,17 @@
       <td>{{ c.dataInici | date:'dd/MM/yyyy' }}</td>
       <td>{{ c.dataFi | date:'dd/MM/yyyy' }}</td>
       <td><span [class]="'estat ' + c.estat.toLowerCase()">{{ c.estat }}</span></td>
+      <td class="accions">
+        @if (c.estat === 'ESBORRANY' || c.estat === 'PAUSADA') {
+        <button (click)="canviarEstat(c, 'ACTIVA')">Activar</button>
+        }
+
+        @if (c.estat === 'ACTIVA') {
+        <button (click)="canviarEstat(c, 'PAUSADA')">Pausar</button>
+        <input #importInput type="number" min="0.01" step="0.01" placeholder="Import">
+        <button (click)="consumir(c, importInput.value)">Consumir</button>
+        }
+      </td>
     </tr>
     }
   </tbody>
