@@ -63,5 +63,13 @@ namespace GestorCampanyesMarqueting.Controllers
             var campanya = await _campanyaService.CanviarEstatAsync(id, dto.Estat);
             return Ok(campanya);
         }
+
+        // POST: campaigns/{id}/consume
+        [HttpPost("{id:guid}/consume")]
+        public async Task<ActionResult<CampanyaResponseDTO>> ConsumirPressupostAsync(Guid id, ConsumirPressupostRequestDto dto)
+        {
+            var campanya = await _campanyaService.ConsumirPressupostAsync(id, dto.Import);
+            return Ok(campanya);
+        }
     }
 }

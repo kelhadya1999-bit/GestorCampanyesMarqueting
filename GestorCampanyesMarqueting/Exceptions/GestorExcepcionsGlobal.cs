@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using static GestorCampanyesMarqueting.Exceptions.GestorCampanyesMarqueting;
+
 namespace GestorCampanyesMarqueting.Exceptions
 {
     public class GestorExcepcionsGlobal : IExceptionHandler
@@ -11,6 +12,7 @@ namespace GestorCampanyesMarqueting.Exceptions
         {
             _problemDetailsService = problemDetailsService;
         }
+ 
 
         public async ValueTask<bool> TryHandleAsync(
             HttpContext context, Exception exception, CancellationToken cancellationToken)
@@ -19,8 +21,10 @@ namespace GestorCampanyesMarqueting.Exceptions
             {
                 CampanyaNoTrobadaException => (StatusCodes.Status404NotFound, "Campanya no trobada"),
                 EstatNoValidException => (StatusCodes.Status400BadRequest, "Estat no vàlid"),
+                ImportNoValidException => (StatusCodes.Status400BadRequest, "Import no vàlid"),
                 OperacioNoPermesaException => (StatusCodes.Status409Conflict, "Operació no permesa"),
                 _ => (StatusCodes.Status500InternalServerError, "Error intern")
+                
             };
 
             context.Response.StatusCode = status;
@@ -38,5 +42,6 @@ namespace GestorCampanyesMarqueting.Exceptions
                 }
             });
         }
+
     }
 }
