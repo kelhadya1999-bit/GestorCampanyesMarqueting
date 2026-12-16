@@ -1,0 +1,43 @@
+.filtre {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.error {
+  color: #b00020;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: .5rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.estat {
+  padding: .2rem .5rem;
+  border-radius: 4px;
+  font-size: .85rem;
+}
+
+.esborrany {
+  background: #eee;
+}
+
+.activa {
+  background: #d4f5dd;
+}
+
+.pausada {
+  background: #fff3cd;
+}
+
+.finalitzada {
+  background: #f8d7da;
+}

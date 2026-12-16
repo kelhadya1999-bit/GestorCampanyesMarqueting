@@ -1,22 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { CampanyaService } from './services/campanya.service';
+import { Component } from '@angular/core';
+import { LlistaCampanyes } from './components/llista-campanyes/llista-campanyes';
 
 @Component({
-  imports: [],
+  imports: [LlistaCampanyes],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('gestor-campanyes-web');
-
-  private readonly campanyaService = inject(CampanyaService);
-
-  constructor() {
-    // Prova temporal: comprovar que Angular arriba a l'API
-    this.campanyaService.llistar().subscribe({
-      next: campanyes => console.log('Campanyes:', campanyes),
-      error: err => console.error('Error connectant amb l\'API:', err)
-    });
-  }
-}
+export class App { }
