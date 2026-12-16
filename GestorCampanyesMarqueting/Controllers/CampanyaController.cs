@@ -2,7 +2,6 @@
 using GestorCampanyesMarqueting.Models.DTOS;
 using GestorCampanyesMarqueting.Repositoris;
 using Microsoft.AspNetCore.Mvc;
-using GestorCampanyesMarqueting.Models;
 using GestorCampanyesMarqueting.Services;
 
 namespace GestorCampanyesMarqueting.Controllers

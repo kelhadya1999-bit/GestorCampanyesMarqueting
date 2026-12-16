@@ -18,6 +18,14 @@ builder.Services.ConfigureHttpJsonOptions(opcions =>
     opcions.SerializerOptions.Converters.Add(
         new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseUpper)));
 
+// Permet les peticions d'Angular (localhost:4200) a l'API
+const string politicaAngular = "Angular";
+builder.Services.AddCors(opcions =>
+    opcions.AddPolicy(politicaAngular, politica =>
+        politica.WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod()));
+
 builder.Services.AddOpenApi();
 
 
@@ -62,6 +70,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors(politicaAngular);
 app.UseAuthorization();
 app.MapControllers();
 
