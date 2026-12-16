@@ -35,13 +35,20 @@ namespace GestorCampanyesMarqueting.Controllers
             // La data de fi ha de ser estrictament posterior a la d'inici
             if (campanyaRequestDto.DataFi <= campanyaRequestDto.DataInici)
             {
-                return BadRequest("La data de fi ha de ser posterior a la data d'inici.");
+                
+                return Problem(
+                title: "Dades no vàlides",
+                detail: "La data de fi ha de ser posterior a la data d'inici.",
+                statusCode: StatusCodes.Status400BadRequest);
             }
 
             // El pressupost total ha de ser més gran que 0
             if (campanyaRequestDto.PressupostTotal <= 0)
             {
-                return BadRequest("El pressupost total ha de ser més gran que 0.");
+                return Problem(
+                    title: "Dades no vàlides",
+                    detail: "El pressupost total ha de ser més gran que 0.",
+                    statusCode: StatusCodes.Status400BadRequest);
             }
             var campanya = await _campanyaRepository.AddAsync(campanyaRequestDto);
             return CreatedAtAction(nameof(ObtenirCampanyaPerId), new { id = campanya.Id }, campanya);

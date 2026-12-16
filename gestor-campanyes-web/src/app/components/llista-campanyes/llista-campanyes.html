@@ -1,55 +1,73 @@
 <app-crear-campanya (creada)="carregar()" />
-<div class="filtre">
-  <label for="estat">Estat:</label>
-  <select id="estat" #selector (change)="canviarFiltre(selector.value)">
-    <option value="">Tots</option>
-    @for (estat of estats; track estat) {
-    <option [value]="estat">{{ estat }}</option>
-    }
-  </select>
-</div>
 
-@if (missatgeError()) {
-<p class="error">{{ missatgeError() }}</p>
-}
+<section class="targeta">
+  <div class="capcalera-llista">
+    <h2>Campanyes</h2>
 
-@if (carregant()) {
-<p>Carregant...</p>
-} @else if (campanyes().length === 0) {
-<p>No hi ha campanyes.</p>
-} @else {
-<table>
-  <thead>
-    <tr>
-      <th>Nom</th>
-      <th>Pressupost</th>
-      <th>Inici</th>
-      <th>Fi</th>
-      <th>Estat</th>
-      <th>Accions</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (c of campanyes(); track c.id) {
-    <tr>
-      <td>{{ c.nom }}</td>
-      <td>{{ c.pressupostConsumit | number:'1.2-2' }} / {{ c.pressupostTotal | number:'1.2-2' }} €</td>
-      <td>{{ c.dataInici | date:'dd/MM/yyyy' }}</td>
-      <td>{{ c.dataFi | date:'dd/MM/yyyy' }}</td>
-      <td><span [class]="'estat ' + c.estat.toLowerCase()">{{ c.estat }}</span></td>
-      <td class="accions">
-        @if (c.estat === 'ESBORRANY' || c.estat === 'PAUSADA') {
-        <button (click)="canviarEstat(c, 'ACTIVA')">Activar</button>
-        }
+    <div class="filtres">
+      <button class="filtre" [class.actiu]="filtreEstat() === ''" (click)="canviarFiltre('')">Totes</button>
+      @for (estat of estats; track estat) {
+      <button class="filtre" [class.actiu]="filtreEstat() === estat" (click)="canviarFiltre(estat)">
+        {{ estat | titlecase }}
+      </button>
+      }
+    </div>
+  </div>
 
-        @if (c.estat === 'ACTIVA') {
-        <button (click)="canviarEstat(c, 'PAUSADA')">Pausar</button>
-        <input #importInput type="number" min="0.01" step="0.01" placeholder="Import">
-        <button (click)="consumir(c, importInput.value)">Consumir</button>
-        }
-      </td>
-    </tr>
-    }
-  </tbody>
-</table>
-}
+  @if (missatgeError()) {
+  <p class="error-caixa">{{ missatgeError() }}</p>
+  }
+
+  @if (carregant()) {
+  <p class="buit">Carregant...</p>
+  } @else if (campanyes().length === 0) {
+  <p class="buit">No hi ha campanyes.</p>
+  } @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Pressupost</th>
+        <th>Període</th>
+        <th>Estat</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of campanyes(); track c.id) {
+      <tr>
+        <td class="nom">{{ c.nom }}</td>
+
+        <td>
+          <div class="import">
+            {{ c.pressupostConsumit | number:'1.2-2' }} / {{ c.pressupostTotal | number:'1.2-2' }} €
+          </div>
+          <div class="barra">
+            <div [class]="'barra-plena ' + c.estat.toLowerCase()"
+                 [style.width.%]="c.pressupostConsumit / c.pressupostTotal * 100"></div>
+          </div>
+        </td>
+
+        <td class="periode">{{ c.dataInici | date:'dd/MM/yy' }} – {{ c.dataFi | date:'dd/MM/yy' }}</td>
+
+        <td><span [class]="'pastilla ' + c.estat.toLowerCase()">{{ c.estat | titlecase }}</span></td>
+
+        <td>
+          <div class="accions">
+            @if (c.estat === 'ESBORRANY' || c.estat === 'PAUSADA') {
+            <button (click)="canviarEstat(c, 'ACTIVA')">▶ Activar</button>
+            }
+
+            @if (c.estat === 'ACTIVA') {
+            <input #importInput type="number" min="0.01" step="0.01" placeholder="Import" />
+            <button (click)="consumir(c, importInput.value)">Consumir</button>
+            <button (click)="canviarEstat(c, 'PAUSADA')">⏸ Pausar</button>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</section>

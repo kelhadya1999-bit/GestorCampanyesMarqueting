@@ -1,1 +1,96 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primari: #534AB7;
+  --primari-hover: #3C3489;
+  --primari-suau: #EEEDFE;
+  --fons: #f4f4f6;
+  --vora: #e4e4e7;
+  --text: #1f1f1f;
+  --text-sec: #6b6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--fons);
+}
+
+h1, h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 15px;
+}
+
+input, button {
+  font: inherit;
+}
+
+input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--vora);
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+}
+
+  input:focus {
+    outline: none;
+    border-color: var(--primari);
+    box-shadow: 0 0 0 3px var(--primari-suau);
+  }
+
+button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--vora);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+  button:hover {
+    background: var(--fons);
+  }
+
+  button.primari {
+    background: var(--primari);
+    border-color: var(--primari);
+    color: #fff;
+  }
+
+    button.primari:hover {
+      background: var(--primari-hover);
+    }
+
+  button:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
+.targeta {
+  background: #fff;
+  border: 1px solid var(--vora);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.error-caixa {
+  margin: .75rem 0 0;
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  background: #FCEBEB;
+  color: #A32D2D;
+  font-size: 13px;
+}

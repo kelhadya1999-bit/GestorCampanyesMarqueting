@@ -1,37 +1,40 @@
-<form class="formulari" [formGroup]="formulari" (ngSubmit)="crear()">
+<form class="targeta" [formGroup]="formulari" (ngSubmit)="crear()">
   <h2>Nova campanya</h2>
 
-  <label>
-    Nom
-    <input type="text" formControlName="nom" />
-  </label>
+  <div class="camps">
+    <label>
+      Nom
+      <input type="text" formControlName="nom" placeholder="Campanya Nadal" />
+    </label>
+
+    <label>
+      Pressupost (€)
+      <input type="number" min="0.01" step="0.01" formControlName="pressupostTotal" />
+    </label>
+
+    <label>
+      Inici
+      <input type="datetime-local" formControlName="dataInici" />
+    </label>
+
+    <label>
+      Fi
+      <input type="datetime-local" formControlName="dataFi" />
+    </label>
+
+    <button type="submit" class="primari" [disabled]="enviant()">
+      {{ enviant() ? 'Creant...' : '+ Crear' }}
+    </button>
+  </div>
+
   @if (formulari.controls.nom.touched && formulari.controls.nom.invalid) {
-  <small class="error">El nom és obligatori (mínim 3 caràcters).</small>
+  <small class="avis">El nom és obligatori (mínim 3 caràcters).</small>
   }
-
-  <label>
-    Pressupost total (€)
-    <input type="number" min="0.01" step="0.01" formControlName="pressupostTotal" />
-  </label>
   @if (formulari.controls.pressupostTotal.touched && formulari.controls.pressupostTotal.invalid) {
-  <small class="error">Ha de ser més gran que 0.</small>
+  <small class="avis">El pressupost ha de ser més gran que 0.</small>
   }
-
-  <label>
-    Data d'inici
-    <input type="datetime-local" formControlName="dataInici" />
-  </label>
-
-  <label>
-    Data de fi
-    <input type="datetime-local" formControlName="dataFi" />
-  </label>
-
-  <button type="submit" [disabled]="enviant()">
-    {{ enviant() ? 'Creant...' : 'Crear campanya' }}
-  </button>
 
   @if (missatgeError()) {
-  <p class="error">{{ missatgeError() }}</p>
+  <p class="error-caixa">{{ missatgeError() }}</p>
   }
 </form>

@@ -1,58 +1,151 @@
-.filtre {
-  margin-bottom: 1rem;
+.capcalera-llista {
   display: flex;
-  gap: .5rem;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .75rem;
 }
 
-.error {
-  color: #b00020;
+/* Filtres en forma de pastilla */
+.filtres {
+  display: flex;
+  gap: .25rem;
+  flex-wrap: wrap;
 }
 
+.filtre {
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-sec);
+  font-size: 12px;
+}
+
+  .filtre:hover {
+    background: var(--fons);
+  }
+
+  .filtre.actiu {
+    background: var(--primari-suau);
+    color: var(--primari-hover);
+  }
+
+/* Taula */
 table {
   width: 100%;
   border-collapse: collapse;
 }
 
-th, td {
-  padding: .5rem;
-  border-bottom: 1px solid #ddd;
+th {
   text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-sec);
+  padding: .4rem .5rem;
 }
 
-.estat {
-  padding: .2rem .5rem;
-  border-radius: 4px;
-  font-size: .85rem;
+td {
+  padding: .75rem .5rem;
+  border-top: 1px solid var(--vora);
+  vertical-align: middle;
 }
 
-.esborrany {
-  background: #eee;
+.nom {
+  font-weight: 600;
 }
 
-.activa {
-  background: #d4f5dd;
+.periode {
+  font-size: 12px;
+  color: var(--text-sec);
+  white-space: nowrap;
 }
 
-.pausada {
-  background: #fff3cd;
+.buit {
+  color: var(--text-sec);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin: 0;
 }
 
-.finalitzada {
-  background: #f8d7da;
+/* Barra de pressupost */
+.import {
+  font-size: 12px;
+  color: var(--text-sec);
+  margin-bottom: .3rem;
 }
 
+.barra {
+  height: 6px;
+  width: 90%;
+  background: var(--fons);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barra-plena {
+  height: 100%;
+  border-radius: 3px;
+  background: #b3b3b3;
+}
+
+  .barra-plena.activa {
+    background: #1D9E75;
+  }
+
+  .barra-plena.pausada {
+    background: #BA7517;
+  }
+
+  .barra-plena.finalitzada {
+    background: #A32D2D;
+  }
+
+/* Etiquetes d'estat */
+.pastilla {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+  .pastilla.esborrany {
+    background: #efefef;
+    color: #5e5e5e;
+  }
+
+  .pastilla.activa {
+    background: #E1F5EE;
+    color: #085041;
+  }
+
+  .pastilla.pausada {
+    background: #FAEEDA;
+    color: #633806;
+  }
+
+  .pastilla.finalitzada {
+    background: #FCEBEB;
+    color: #791F1F;
+  }
+
+/* Accions */
 .accions {
   display: flex;
-  gap: .4rem;
+  gap: .35rem;
+  justify-content: flex-end;
   align-items: center;
 }
 
   .accions input {
-    width: 6rem;
+    width: 80px;
+    height: 30px;
   }
 
-button {
-  cursor: pointer;
-  padding: .25rem .6rem;
-}
+  .accions button {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
